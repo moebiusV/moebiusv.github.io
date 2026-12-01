@@ -173,9 +173,8 @@ Strongest alignment:
 - Infrastructure and release engineering that still involves real systems work
 - Security-oriented and high-reliability engineering, including defence, aerospace and industrial groups
 - Technically strong teams that value completed, maintainable, multi-platform delivery
-
-This portfolio is weaker evidence for generic web-application roles and for roles whose main
-output is coordination.
+- Web and application development, permanent or contract, including e-commerce with payment-processor integration
+- Management, planning, architecture and coordination roles: specifying, directing and reviewing the work of other developers through to release
 
 ---
 
