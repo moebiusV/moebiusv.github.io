@@ -84,7 +84,7 @@ sysvinit, OpenRC and WSL2. This is an early release (0.1.0).
 **Why it matters:** a finished, packaged utility that combines protocol work, a resumable
 transport, a security model and release engineering.
 
-[Source](https://github.com/moebiusV/9share)
+[Project page](https://moebiusv.github.io/9share/)
 
 ### Ada systems work: a safe language made practical on a minimal system
 
@@ -92,7 +92,7 @@ A complete Ada development toolchain packaged for Alpine Linux (library builder,
 framework, web server, language server and their libraries), plus Ada libraries: the OpenBSD
 `imsg` inter-process protocol (byte-for-byte compatible with the C original), a binding to the
 libsodium cryptography library, and a Mustache template engine that passes the official
-136-test suite. An IRC bouncer in Ada 2022, `soja`, is in progress.
+136-test suite. An IRC bouncer in Ada 2022, `soja`, is a drop-in replacement for soju.
 
 **How it is tested:** the Alpine packages are built and tested on x86_64, x86, aarch64,
 armv7, armhf, ppc64le and loongarch64; s390x and riscv64 are being brought up.
@@ -149,12 +149,12 @@ run this."
 **Operating systems, filesystems and networking**
 
 - [filsys](https://moebiusv.github.io/filsys/) and [pdp64](https://moebiusv.github.io/pdp64/): above.
-- [9share](https://github.com/moebiusV/9share) and [9Frank](https://moebiusv.github.io/9Frank/): file sharing over ssh, and the design of a network file protocol that is a superset of the 9P2000 dialects.
+- [9share](https://moebiusv.github.io/9share/) and [9Frank](https://moebiusv.github.io/9Frank/): file sharing over ssh, and the design of a network file protocol that is a superset of the 9P2000 dialects.
 - [wsl-dns-forward](https://moebiusv.github.io/wsl-dns-forward/): makes `.local` printer and computer names resolve inside WSL2 on Windows.
 
 **Secure, high-reliability code (Ada)**
 
-- [ada-on-alpine](https://moebiusv.github.io/ada-on-alpine/), [imsg-ada](https://moebiusv.github.io/imsg-ada/), [libsodium-ada](https://moebiusv.github.io/libsodium-ada/), [mustache-ada](https://moebiusv.github.io/mustache-ada/), [soja](https://moebiusv.github.io/soja/) (in progress): above.
+- [ada-on-alpine](https://moebiusv.github.io/ada-on-alpine/), [imsg-ada](https://moebiusv.github.io/imsg-ada/), [libsodium-ada](https://moebiusv.github.io/libsodium-ada/), [mustache-ada](https://moebiusv.github.io/mustache-ada/), [soja](https://moebiusv.github.io/soja/): above.
 
 **Machine-learning performance**
 
