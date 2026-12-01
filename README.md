@@ -2,6 +2,8 @@
 
 [Security](#security) | [pdp64](#pdp64) | [Compilers](#compilers) | [Computer History](#computer-history) | [Filesystems](#filesystems) | [AI](#ai) | [Business and Productivity](#business-and-productivity) | [Home Automation, Robotics, and Device Control](#home-automation-robotics-and-device-control) | [Networking](#networking) | [Writings](#writings)
 
+Hiring? There is a plain-language version of this page at [/hr](hr/). Code: [GitHub](https://github.com/moebiusV).
+
 I work in open source on Linux and BSD. Over the years I've contributed to Debian, the Linux kernel, the FreeBSD kernel, OpenBSD, and the newLisp programming language. Lately Alpine Linux and the Ada language have my attention.
 
 ## Security

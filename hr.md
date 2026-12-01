@@ -1,0 +1,182 @@
+---
+title: David Walther
+permalink: /hr/
+---
+
+# David Walther
+
+**Systems programmer | Compilers and language tooling | High-reliability infrastructure**
+
+Vancouver, BC, Canada. Canadian citizen. Open to office, remote or contract work.
+[moebius@a-lang.org](mailto:moebius@a-lang.org) | [GitHub](https://github.com/moebiusV) | [Engineer's view of this site](../)
+
+I design and ship systems software that has to run across operating systems, processor
+architectures and decades of existing code. The work is compilers, parsers, filesystems,
+packaging and security-minded low-level infrastructure, and everything below is open source,
+so each claim can be checked against the code.
+
+Background: a video driver for the Linux kernel (shipped in 2.6.17), FreeBSD kernel drivers,
+packages for Debian, Ubuntu and OpenBSD, the newLISP language runtime, and currently the Ada
+toolchain for Alpine Linux.
+
+I am most effective in technically strong environments where long-term systems problems are
+visible and solvable, with other experienced systems, compiler, language or infrastructure
+people around.
+
+## Start here
+
+Five projects that show the range. Each says what it is, how it is tested, and why it matters.
+
+### HyperBNF (hbnf): a parser generator
+
+You write one readable grammar; `hbnf` produces a parser and a typed syntax tree in C, Rust,
+Zig or Ada. It reads configuration formats (JSON, TOML, YAML) and programming languages (six
+dialects of C).
+
+**How it is tested:** the JSON, TOML and YAML parsers are checked against the formats' own test
+suites in all four languages. The C parsers are checked against `gcc` and run over the SQLite
+source code.
+
+**Why it matters:** parser and compiler work is a rare skill, and this is a tool other people
+can use and test. It applies to language tooling, protocol work, static analysis, and any code
+base that has outgrown hand-written parsers.
+
+[Project page](https://moebiusv.github.io/hbnf/)
+
+### pdp64: a 64-bit processor design with its software toolchain
+
+A design for a 64-bit, multiprocessor successor to the PDP-11 processor, in which security and
+safety rank first among the design principles. It comes with a manual, an assembler, a linker,
+an emulator, a compiler back end and a QEMU machine, all generated from one set of grammars.
+This is a specification and software; no hardware has been built.
+
+**Why it matters:** long-horizon architecture work carried through to documentation and working
+tools, with the reasons for each decision written down so that others can audit them.
+
+[Project page](https://moebiusv.github.io/pdp64/)
+
+### filsys: mount and repair historic Unix disk images
+
+A driver and repair tools for Unix disk images from 1969 to 1989 (PDP-7 through Tenth Edition,
+plus 32V, Coherent, Xenix, BSD and System V). Images mount read/write on a modern machine, and
+can be created, checked and repaired. Current release: 4.1.2.
+
+**How it is tested:** on every change, on six Linux distributions (Alpine, Debian, Ubuntu,
+Fedora, openSUSE, Arch), six BSD systems (FreeBSD, OpenBSD, NetBSD, HardenedBSD, DragonFly,
+MidnightBSD) and macOS, with a byte-order check under emulation on big-endian and 32-bit
+machines (s390x, m68k, armhf).
+
+**Why it matters:** old file formats reverse-engineered, implemented correctly, and released
+so that they build and run on other people's systems.
+
+[Project page](https://moebiusv.github.io/filsys/)
+
+### 9share: share a directory between machines over ssh
+
+One command on the machine that has the files shares a directory with another machine. The
+machine with the files dials out, so the other side needs no open port. A dropped connection
+is picked up where it stopped. The mount is `nosuid,nodev` and limited to the one account
+named for it. Includes `daud`, a fork of the diod 9P server.
+
+**How it is packaged:** man pages, Debian packaging, and start-up integration for systemd,
+sysvinit, OpenRC and WSL2. This is an early release (0.1.0).
+
+**Why it matters:** a finished, packaged utility that combines protocol work, a resumable
+transport, a security model and release engineering.
+
+[Source](https://github.com/moebiusV/9share)
+
+### Ada systems work: a safe language made practical on a minimal system
+
+A complete Ada development toolchain packaged for Alpine Linux (library builder, test
+framework, web server, language server and their libraries), plus Ada libraries: the OpenBSD
+`imsg` inter-process protocol (byte-for-byte compatible with the C original), a binding to the
+libsodium cryptography library, and a Mustache template engine that passes the official
+136-test suite. An IRC bouncer in Ada 2022, `soja`, is in progress.
+
+**How it is tested:** the Alpine packages are built and tested on x86_64, x86, aarch64,
+armv7, armhf, ppc64le and loongarch64; s390x and riscv64 are being brought up.
+
+**Why it matters:** Ada is the language written for the US Department of Defense for software
+that must not fail. Making it usable on a modern distribution is packaging, cross-architecture
+and maintenance work, which is where high-reliability projects usually stall.
+
+[ada-on-alpine](https://moebiusv.github.io/ada-on-alpine/) |
+[imsg-ada](https://moebiusv.github.io/imsg-ada/) |
+[libsodium-ada](https://moebiusv.github.io/libsodium-ada/) |
+[mustache-ada](https://moebiusv.github.io/mustache-ada/) |
+[soja](https://moebiusv.github.io/soja/)
+
+## Shipping evidence
+
+What the repositories show, project by project:
+
+- **filsys:** continuous integration on Linux, six BSD systems and macOS; tagged releases;
+  32-bit and 64-bit, little-endian and big-endian checks.
+- **imp72** (a 1973 compiler revived on LLVM): continuous integration on Linux (amd64 and
+  arm64), FreeBSD, NetBSD, OpenBSD and macOS, and on Alpine across eight architectures
+  including big-endian s390x; a Debian package that is built, installed and run in the test;
+  cross-compiling to Windows and to other Linux architectures.
+- **ada-on-alpine:** every package built and tested per architecture in continuous
+  integration, 32-bit and 64-bit, natively or under emulation.
+- **9share:** packaged for the main init systems, with man pages and a configuration that
+  starts with nothing shared.
+- **hbnf and pdp64:** verified against external test suites, real source trees and benchmark
+  corpora, and documented with manuals.
+
+That is the difference between "I wrote some code" and "other people can build, install and
+run this."
+
+## Technical strengths
+
+- Systems programming in Ada and C
+- Compiler and parser construction
+- Filesystems and storage formats
+- Unix, Linux and BSD internals and history
+- Packaging, release engineering and cross-platform portability
+- Security-minded design: least privilege, closed-by-default configuration, cryptography bindings
+- Long projects that reach a usable state
+
+## All projects
+
+**Compilers and language tools**
+
+- [hbnf](https://moebiusv.github.io/hbnf/): the parser generator above.
+- [imp72](https://moebiusv.github.io/imp72/): a 1973 systems-language compiler (developed at the NSA), revived to produce native code through LLVM for Linux, the BSDs and macOS.
+- [pcc](https://moebiusv.github.io/pcc/): a size-optimizing fork of the Portable C Compiler; 3% to 22% less generated code across five processor targets, measured against GCC, Clang and the original Unix compilers.
+- [v7unix-toolchain](https://moebiusv.github.io/v7unix-toolchain/) and [prebsd](https://moebiusv.github.io/prebsd/): the Seventh Edition Unix C toolchain ported to modern machines, and a tool that fetches and boots Research Unix V4 to V7 and 32V in an emulator for testing it.
+
+**Operating systems, filesystems and networking**
+
+- [filsys](https://moebiusv.github.io/filsys/) and [pdp64](https://moebiusv.github.io/pdp64/): above.
+- [9share](https://github.com/moebiusV/9share) and [9Frank](https://moebiusv.github.io/9Frank/): file sharing over ssh, and the design of a network file protocol that is a superset of the 9P2000 dialects.
+- [wsl-dns-forward](https://moebiusv.github.io/wsl-dns-forward/): makes `.local` printer and computer names resolve inside WSL2 on Windows.
+
+**Secure, high-reliability code (Ada)**
+
+- [ada-on-alpine](https://moebiusv.github.io/ada-on-alpine/), [imsg-ada](https://moebiusv.github.io/imsg-ada/), [libsodium-ada](https://moebiusv.github.io/libsodium-ada/), [mustache-ada](https://moebiusv.github.io/mustache-ada/), [soja](https://moebiusv.github.io/soja/) (in progress): above.
+
+**Machine-learning performance**
+
+- [cngpt](https://moebiusv.github.io/cngpt/) and [cugpt](https://moebiusv.github.io/cugpt/): language-model training implemented in C, with a compiler benchmark harness.
+
+**Everyday tools**
+
+- [winless](https://moebiusv.github.io/winless/) (a pager for Windows with annotation and editing), [csv](https://moebiusv.github.io/csv/) (CSV-aware head, tail, cut, grep and sort for shell pipelines), [bs3](https://moebiusv.github.io/bs3/) (a terminal browser for SQLite), [buildabook](https://moebiusv.github.io/buildabook/) (typeset books from Markdown), [seatuya](https://moebiusv.github.io/seatuya/) (a C library for local smart-device control), [ytran](https://moebiusv.github.io/ytran/) (YouTube transcripts into a searchable database).
+
+## Fit
+
+Strongest alignment:
+
+- Compiler, language and developer-tooling roles
+- Systems software: filesystems, networking utilities, operating-system tooling, storage, virtualization
+- Infrastructure and release engineering that still involves real systems work
+- Security-oriented and high-reliability engineering, including defence, aerospace and industrial groups
+- Technically strong teams that value completed, maintainable, multi-platform delivery
+
+This portfolio is weaker evidence for generic web-application roles and for roles whose main
+output is coordination.
+
+---
+
+[Full project index, for engineers](../) | [GitHub](https://github.com/moebiusV) | [moebius@a-lang.org](mailto:moebius@a-lang.org)
