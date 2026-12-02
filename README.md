@@ -1,6 +1,6 @@
 # moebiusv
 
-[Security](#security) | [pdp64](#pdp64) | [Compilers](#compilers) | [Computer History](#computer-history) | [Filesystems](#filesystems) | [AI](#ai) | [Business and Productivity](#business-and-productivity) | [Home Automation, Robotics, and Device Control](#home-automation-robotics-and-device-control) | [Networking](#networking) | [Writings](#writings)
+[Security](#security) | [pdp64](#pdp64) | [Compilers](#compilers) | [Computer History](#computer-history) | [Filesystems](#filesystems) | [AI](#ai) | [Business and Productivity](#business-and-productivity) | [Windows](#windows) | [Home Automation, Robotics, and Device Control](#home-automation-robotics-and-device-control) | [Networking](#networking) | [Writings](#writings)
 
 Hiring? There is a plain-language version of this page at [/hr](hr/). Code: [GitHub](https://github.com/moebiusV).
 
@@ -66,11 +66,21 @@ CSV is the universal business interchange format. The csv tool lets you use it s
 
 - [winless](https://moebiusv.github.io/winless/): a vi-like text editor for Windows. It can run remotely over ssh, and makes it very easy to annotate, edit, and correct documents directly or with the help of an AI.
 - [wincan](https://moebiusv.github.io/wincan/): *for the men who stare at <s>goats</s> candles.* A Windows GUI and a Linux server to view your stock and crypto charts in real time, and see your win/loss as it happens. The chart is a small window that stays on top of your desktop, or full screen; it is keyboard driven, fast and responsive, with mouse input adding tasteful enhancements and never getting in the way. The two talk over TLS: the server answers only the clients whose key you have authorized, the way an IRC bouncer handles certfp.
+- [snip](https://moebiusv.github.io/snip/): the PrtSc key takes a screenshot straight into cropping, and Enter saves it. No window to click through: the screen freezes with a crop box already around it; drag a corner, or steer it with the keys, which accelerate like a car and glide to a stop at the edges. Shift+PrtSc takes a whole window, even the parts off the screen. One small program, installed without administrator rights, and its uninstall gives PrtSc back exactly as it was.
 - [bepsi](https://moebiusv.github.io/bepsi/) *(wip)*: code for the famous DCTRL (Decentral, Decontrol) refurbished Pepsi machine. Pay bitcoin, get a beverage. Whatever beverage we stocked the machine with. Sometimes things get wild. Solenoids and a Raspberry Pi make this project work.
 - [buildabook](https://moebiusv.github.io/buildabook/): builds a finished book, cover included, ready to send straight to the printer. Makes sure the page numbers, footnotes, table of contents and everything else are correct. Keywords: Markdown, Typst, PDF.
 - [ytran](https://moebiusv.github.io/ytran/): fetch YouTube transcripts, clean them up with Claude, write an executive summary, and store them in a local database.
 - [bs3](https://moebiusv.github.io/bs3/): an interactive terminal browser for SQLite databases, with vi-style navigation.  Makes it easy to explore and edit your databases with a few keystrokes.
 - [csv](https://moebiusv.github.io/csv/): work with your CSV business data files from the Unix command line. Includes head, tail, cut, grep, sort, and more. It handles CSV headers and comments, and works in Unix pipelines.
+- [wsl-dns-forward](https://moebiusv.github.io/wsl-dns-forward/): makes .local printer and computer names resolve inside WSL2 on Windows 10, so ssh, ping, and CUPS find them. It is for Windows 10; it is compatible with Windows 11, although not needed there.
+
+## Windows
+
+Software for the Windows desktop: small, fast, keyboard driven, and installed without administrator rights.
+
+- [snip](https://moebiusv.github.io/snip/): the PrtSc key takes a screenshot straight into cropping, and Enter saves it. No window to click through: the screen freezes with a crop box already around it; drag a corner, or steer it with the keys, which accelerate like a car and glide to a stop at the edges. Shift+PrtSc takes a whole window, even the parts off the screen. One small program, installed without administrator rights, and its uninstall gives PrtSc back exactly as it was.
+- [winless](https://moebiusv.github.io/winless/): a vi-like text editor for Windows. It can run remotely over ssh, and makes it very easy to annotate, edit, and correct documents directly or with the help of an AI.
+- [wincan](https://moebiusv.github.io/wincan/): *for the men who stare at <s>goats</s> candles.* A Windows GUI and a Linux server to view your stock and crypto charts in real time, and see your win/loss as it happens. The chart is a small window that stays on top of your desktop, or full screen; it is keyboard driven, fast and responsive, with mouse input adding tasteful enhancements and never getting in the way. The two talk over TLS: the server answers only the clients whose key you have authorized, the way an IRC bouncer handles certfp.
 - [wsl-dns-forward](https://moebiusv.github.io/wsl-dns-forward/): makes .local printer and computer names resolve inside WSL2 on Windows 10, so ssh, ping, and CUPS find them. It is for Windows 10; it is compatible with Windows 11, although not needed there.
 
 ## Home Automation, Robotics, and Device Control
