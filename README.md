@@ -76,7 +76,7 @@ CSV is the universal business interchange format. The csv tool lets you use it s
 
 ## Windows
 
-Software for the Windows desktop, and for WSL2 on it.
+Windows software for the Windows desktop and for WSL2.
 
 - [snip](https://moebiusv.github.io/snip/): the PrtSc key takes a screenshot straight into cropping, and Enter saves it. No window to click through: the screen freezes with a crop box already around it; drag a corner, or steer it with the keys, which accelerate like a car and glide to a stop at the edges. Shift+PrtSc takes a whole window, even the parts off the screen. One small program, installed without administrator rights, and its uninstall gives PrtSc back exactly as it was.
 - [winless](https://moebiusv.github.io/winless/): a vi-like text editor for Windows. It can run remotely over ssh, and makes it very easy to annotate, edit, and correct documents directly or with the help of an AI.
