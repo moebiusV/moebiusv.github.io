@@ -87,6 +87,7 @@ Windows software for the Windows desktop and for WSL2.
 
 - [bepsi](https://moebiusv.github.io/bepsi/) *(wip)*: code for the famous DCTRL (Decentral, Decontrol) refurbished Pepsi machine. Pay bitcoin, get a beverage. Whatever beverage we stocked the machine with. Sometimes things get wild. Solenoids and a Raspberry Pi make this project work.
 - [seatuya](https://moebiusv.github.io/seatuya/): a C library with a stable ABI for local Tuya smart-device control. Makes it easy to connect to and control Tuya devices over Wi-Fi from any programming language. I use it for temperature control when making cheese.
+- [sousctl](https://moebiusv.github.io/sousctl/): controls sous vide cooker controllers from the command line, locally, with no cloud. Developed to control industrial cheese making in home kitchens: ramps, holds and pauses chained together, and the cooker powered off when the chain ends. It accounts for the PID integral windup flaw of cheap controllers, by never letting the target run ahead of the water and by switching the heater off when a hold overshoots. Built on seatuya.
 
 ## Networking
 
