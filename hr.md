@@ -162,7 +162,7 @@ run this."
 
 **Everyday tools**
 
-- [winless](https://moebiusv.github.io/winless/) (a pager for Windows with annotation and editing), [snip](https://moebiusv.github.io/snip/) (a Windows screenshot tool: the PrtSc key goes straight to cropping), [csv](https://moebiusv.github.io/csv/) (CSV-aware head, tail, cut, grep and sort for shell pipelines), [bs3](https://moebiusv.github.io/bs3/) (a terminal browser for SQLite), [buildabook](https://moebiusv.github.io/buildabook/) (typeset books from Markdown), [seatuya](https://moebiusv.github.io/seatuya/) (a C library for local smart-device control), [ytran](https://moebiusv.github.io/ytran/) (YouTube transcripts into a searchable database).
+- [winmore](https://moebiusv.github.io/winmore/) (a pager for Windows with annotation and editing), [snip](https://moebiusv.github.io/snip/) (a Windows screenshot tool: the PrtSc key goes straight to cropping), [csv](https://moebiusv.github.io/csv/) (CSV-aware head, tail, cut, grep and sort for shell pipelines), [bs3](https://moebiusv.github.io/bs3/) (a terminal browser for SQLite), [buildabook](https://moebiusv.github.io/buildabook/) (typeset books from Markdown), [seatuya](https://moebiusv.github.io/seatuya/) (a C library for local smart-device control), [ytran](https://moebiusv.github.io/ytran/) (YouTube transcripts into a searchable database).
 
 ## Fit
 

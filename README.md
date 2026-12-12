@@ -65,7 +65,7 @@ What started as a light refresh of the PDP-11 for modern times turned into a spe
 
 CSV is the universal business interchange format. The csv tool lets you use it securely, safely, and easily from the Unix command line and in scripts.
 
-- [winless](https://moebiusv.github.io/winless/): a vi-like text editor for Windows. It can run remotely over ssh, and makes it very easy to annotate, edit, and correct documents directly or with the help of an AI.
+- [winmore](https://moebiusv.github.io/winmore/): a vi-like text editor for Windows. It can run remotely over ssh, and makes it very easy to annotate, edit, and correct documents directly or with the help of an AI.
 - [wincan](https://moebiusv.github.io/wincan/): *for the men who stare at <s>goats</s> candles.* A Windows GUI and a Linux server to view your stock and crypto charts in real time, and see your win/loss as it happens. The chart is a small window that stays on top of your desktop, or full screen; it is keyboard driven, fast and responsive, with mouse input adding tasteful enhancements and never getting in the way. The two talk over TLS: the server answers only the clients whose key you have authorized, the way an IRC bouncer handles certfp.
 - [snip](https://moebiusv.github.io/snip/): the PrtSc key takes a screenshot straight into cropping, and Enter saves it. No window to click through: the screen freezes with a crop box already around it; drag a corner, or steer it with the keys, which accelerate like a car and glide to a stop at the edges. Shift+PrtSc takes a whole window, even the parts off the screen. One small program, installed without administrator rights, and its uninstall gives PrtSc back exactly as it was.
 - [bepsi](https://moebiusv.github.io/bepsi/) *(wip)*: code for the famous DCTRL (Decentral, Decontrol) refurbished Pepsi machine. Pay bitcoin, get a beverage. Whatever beverage we stocked the machine with. Sometimes things get wild. Solenoids and a Raspberry Pi make this project work.
@@ -80,7 +80,7 @@ CSV is the universal business interchange format. The csv tool lets you use it s
 Windows software for the Windows desktop and for WSL2.
 
 - [snip](https://moebiusv.github.io/snip/): the PrtSc key takes a screenshot straight into cropping, and Enter saves it. No window to click through: the screen freezes with a crop box already around it; drag a corner, or steer it with the keys, which accelerate like a car and glide to a stop at the edges. Shift+PrtSc takes a whole window, even the parts off the screen. One small program, installed without administrator rights, and its uninstall gives PrtSc back exactly as it was.
-- [winless](https://moebiusv.github.io/winless/): a vi-like text editor for Windows. It can run remotely over ssh, and makes it very easy to annotate, edit, and correct documents directly or with the help of an AI.
+- [winmore](https://moebiusv.github.io/winmore/): a vi-like text editor for Windows. It can run remotely over ssh, and makes it very easy to annotate, edit, and correct documents directly or with the help of an AI.
 - [wincan](https://moebiusv.github.io/wincan/): *for the men who stare at <s>goats</s> candles.* A Windows GUI and a Linux server to view your stock and crypto charts in real time, and see your win/loss as it happens. The chart is a small window that stays on top of your desktop, or full screen; it is keyboard driven, fast and responsive, with mouse input adding tasteful enhancements and never getting in the way. The two talk over TLS: the server answers only the clients whose key you have authorized, the way an IRC bouncer handles certfp.
 - [wsl-dns-forward](https://moebiusv.github.io/wsl-dns-forward/): makes .local printer and computer names resolve inside WSL2 on Windows 10, so ssh, ping, and CUPS find them. It is for Windows 10; it is compatible with Windows 11, although not needed there.
 
@@ -95,7 +95,7 @@ Windows software for the Windows desktop and for WSL2.
 - [9Frank](https://moebiusv.github.io/9Frank/): a network filesystem protocol that is a superset of all 9P2000 dialects, combining their good features.
 - [9share](https://moebiusv.github.io/9share/): share a directory with another machine over 9P, through ssh. One command on each side; the machine with the files dials out, so the other needs no open port and no server to configure. A connection that drops is picked up again where it stopped, and a file read in order is read ahead the way scp does it. Includes daud, our fork of the diod 9P server.
 - [wsl-dns-forward](https://moebiusv.github.io/wsl-dns-forward/): makes .local printer and computer names resolve inside WSL2 on Windows 10, so ssh, ping, and CUPS find them. It is for Windows 10; it is compatible with Windows 11, although not needed there.
-- [winless](https://moebiusv.github.io/winless/): a vi-like text editor for Windows. It can run remotely over ssh, and makes it very easy to annotate, edit, and correct documents directly or with the help of an AI.
+- [winmore](https://moebiusv.github.io/winmore/): a vi-like text editor for Windows. It can run remotely over ssh, and makes it very easy to annotate, edit, and correct documents directly or with the help of an AI.
 
 
 ## Writings
