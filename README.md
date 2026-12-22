@@ -18,6 +18,7 @@ The Ada language was designed for the US Department of Defense and became MIL-ST
 - [soja](https://moebiusv.github.io/soja/): a drop-in replacement for the soju IRC bouncer, written in Ada 2022: same configuration, database and BouncerServ commands, with OAuth 2, PAM, Web Push and SASL EXTERNAL certificates. *We are all sojas now.*
 - [libsodium-ada](https://moebiusv.github.io/libsodium-ada/): Ada wrapper for the libsodium cryptography library.
 - [mustache-ada](https://moebiusv.github.io/mustache-ada/): Ada implementation of the Mustache template language and API.
+- [rushlight](https://moebiusv.github.io/rushlight/): an encrypted, authenticated TCP tunnel in C for old machines that cannot build a modern TLS stack: X25519 key exchange and ChaCha20-Poly1305, checked against the RFCs and OpenSSL and fuzzed, not independently audited.
 
 ## pdp64
 

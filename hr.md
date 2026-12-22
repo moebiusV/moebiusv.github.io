@@ -150,6 +150,7 @@ run this."
 
 - [filsys](https://moebiusv.github.io/filsys/) and [pdp64](https://moebiusv.github.io/pdp64/): above.
 - [9share](https://moebiusv.github.io/9share/) and [9Frank](https://moebiusv.github.io/9Frank/): file sharing over ssh, and the design of a network file protocol that is a superset of the 9P2000 dialects.
+- [rushlight](https://moebiusv.github.io/rushlight/): an encrypted tunnel for old machines that cannot build a modern TLS stack, written in portable C with its own tests and fuzzing; the cryptography has not been independently audited.
 - [wsl-dns-forward](https://moebiusv.github.io/wsl-dns-forward/): makes `.local` printer and computer names resolve inside WSL2 on Windows.
 
 **Secure, high-reliability code (Ada)**
