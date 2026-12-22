@@ -94,6 +94,7 @@ Windows software for the Windows desktop and for WSL2.
 
 - [9Frank](https://moebiusv.github.io/9Frank/): a network filesystem protocol that is a superset of all 9P2000 dialects, combining their good features.
 - [9share](https://moebiusv.github.io/9share/): share a directory with another machine over 9P, through ssh. One command on each side; the machine with the files dials out, so the other needs no open port and no server to configure. A connection that drops is picked up again where it stopped, and a file read in order is read ahead the way scp does it. Includes daud, our fork of the diod 9P server.
+- [rushlight](https://moebiusv.github.io/rushlight/): an encrypted, authenticated TCP tunnel for old machines that cannot build a modern TLS stack: a C99 compiler, make and sh, and no library. A key for each client, and a single header for programs that want it built in. The cryptography has not been independently audited.
 - [wsl-dns-forward](https://moebiusv.github.io/wsl-dns-forward/): makes .local printer and computer names resolve inside WSL2 on Windows 10, so ssh, ping, and CUPS find them. It is for Windows 10; it is compatible with Windows 11, although not needed there.
 - [winmore](https://moebiusv.github.io/winmore/): a vi-like text editor for Windows. It can run remotely over ssh, and makes it very easy to annotate, edit, and correct documents directly or with the help of an AI.
 
