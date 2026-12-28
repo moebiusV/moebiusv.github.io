@@ -48,11 +48,39 @@ What started as a light refresh of the PDP-11 for modern times turned into a spe
 - [pcc](https://moebiusv.github.io/pcc/) (fork): the Portable C Compiler. Includes the optimizations from Dennis Ritchie's (dmr) original PDP-11 compiler and Steve Johnson's (sj) VAX compiler, and now produces code even better than the originals. Until the fixes are merged, upstream produces code 60% larger than the original compilers did. Also adds AArch64 (the 64-bit ARM architecture, in Apple Silicon Macs, most phones and the Raspberry Pi) and pdp64 CPU backends for testing porting and cross compiling. The dmr and sj optimizations benefit all architectures.
 - [v7unix-toolchain](https://moebiusv.github.io/v7unix-toolchain/): the Research Unix V7 cross-compiler (cc, as, ld, lex, yacc, make). Runs natively on modern platforms and makes V7 Unix binaries for the PDP-11, byte identical to what the original tools produce on a real PDP-11.
 - [prebsd](https://moebiusv.github.io/prebsd/): fetch and run Research Unix V4, V5, V6, V7, and 32V on the SIMH emulator (PDP-11/70, VAX-11/780).  Plus a few more ancient 1970s operating systems like TOPS-10 on the PDP-10.  Handles all the configuration and setup for you.
-- [filsys](https://moebiusv.github.io/filsys/): the Unix filesystem, from the very first version on the PDP-7 to the last release, Version 10, with System III and V, the BSDs (UFS1, UFS2), NeXT, Coherent and Xenix: 18 editions, 16- to 64-bit, in every byte order. Mounts read/write with full autodetect through FUSE on 11 operating systems (Linux, Windows, macOS, the BSDs, illumos), with tools to create, check, find and extract filesystems, and reads and writes 13 disk label formats with their boot blocks and bad-block tables. Native kernel drivers for Linux and OpenBSD are in the tree. Keeping the promise the Linux kernel made in the beginning: it supports existing filesystems.
+- [filsys](https://moebiusv.github.io/filsys/): the Unix filesystem, from the very first version on the PDP-7 to the last release, Version 10, and on to the BSDs and NeXT. Keeping the promise the Linux kernel made in the beginning: it supports existing filesystems.
+  - **18 filesystem editions**: pdp7, v1/v2/v3, v4/v5/v6/usgpg3, v7/sysvr1,
+    vax32, coherent, xenix, bsd41, bsd29, bsd211, sysiii, sysvr2/sysvr3, sysvr4,
+    v8, v9, v10, ufs1, ufs2; each with mount, fsck, mkfs, findfs and extract;
+    16-, 18-, 32- and 64-bit; little-, big- and middle-endian.
+  - **13 disk label formats** read and written: unixpc, 3b2, smi, bsd211, next,
+    vtoc, solaris, freebsd, dragonfly, openbsd, netbsd, bsd, mbr; with boot
+    blocks and bad-block remapping.
+  - **11 systems tested through FUSE**: Linux, Windows (WinFsp), macOS, FreeBSD,
+    NetBSD, OpenBSD, illumos, HardenedBSD, MidnightBSD, GhostBSD, DragonFly
+    (read-only before 6.6); plus 4 host word-size and byte-order targets in CI (amd64,
+    s390x, m68k, armhf).
+  - **2 native kernel drivers** in the tree, `src/linux/` and `src/openbsd/`:
+    read, write, remount and exec; both compile the same 29-file libc-free
+    engine listed in `MANIFEST.kernel`, no stack frame over 512 bytes.
 
 ## Filesystems
 
-- [filsys](https://moebiusv.github.io/filsys/): the Unix filesystem, from the very first version on the PDP-7 to the last release, Version 10, with System III and V, the BSDs (UFS1, UFS2), NeXT, Coherent and Xenix: 18 editions, 16- to 64-bit, in every byte order. Mounts read/write with full autodetect through FUSE on 11 operating systems (Linux, Windows, macOS, the BSDs, illumos), with tools to create, check, find and extract filesystems, and reads and writes 13 disk label formats with their boot blocks and bad-block tables. Native kernel drivers for Linux and OpenBSD are in the tree. Keeping the promise the Linux kernel made in the beginning: it supports existing filesystems.
+- [filsys](https://moebiusv.github.io/filsys/): the Unix filesystem, from the very first version on the PDP-7 to the last release, Version 10, and on to the BSDs and NeXT. Keeping the promise the Linux kernel made in the beginning: it supports existing filesystems.
+  - **18 filesystem editions**: pdp7, v1/v2/v3, v4/v5/v6/usgpg3, v7/sysvr1,
+    vax32, coherent, xenix, bsd41, bsd29, bsd211, sysiii, sysvr2/sysvr3, sysvr4,
+    v8, v9, v10, ufs1, ufs2; each with mount, fsck, mkfs, findfs and extract;
+    16-, 18-, 32- and 64-bit; little-, big- and middle-endian.
+  - **13 disk label formats** read and written: unixpc, 3b2, smi, bsd211, next,
+    vtoc, solaris, freebsd, dragonfly, openbsd, netbsd, bsd, mbr; with boot
+    blocks and bad-block remapping.
+  - **11 systems tested through FUSE**: Linux, Windows (WinFsp), macOS, FreeBSD,
+    NetBSD, OpenBSD, illumos, HardenedBSD, MidnightBSD, GhostBSD, DragonFly
+    (read-only before 6.6); plus 4 host word-size and byte-order targets in CI (amd64,
+    s390x, m68k, armhf).
+  - **2 native kernel drivers** in the tree, `src/linux/` and `src/openbsd/`:
+    read, write, remount and exec; both compile the same 29-file libc-free
+    engine listed in `MANIFEST.kernel`, no stack frame over 512 bytes.
 - [9Frank](https://moebiusv.github.io/9Frank/): a network filesystem protocol that is a superset of all 9P2000 dialects, combining their good features.
 - [9share](https://moebiusv.github.io/9share/): share a directory with another machine over 9P, through ssh. One command on each side; the machine with the files dials out, so the other needs no open port and no server to configure. A connection that drops is picked up again where it stopped, and a file read in order is read ahead the way scp does it. Includes daud, our fork of the diod 9P server.
 
