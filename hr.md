@@ -31,7 +31,7 @@ Five projects that show the range. Each says what it is, how it is tested, and w
 
 You write one readable grammar; `hbnf` produces a parser and a typed syntax tree in C, Rust,
 Zig or Ada. It reads configuration formats (JSON, TOML, YAML) and programming languages (six
-dialects of C).
+dialects of C, and fixed-format COBOL).
 
 **How it is tested:** the JSON, TOML and YAML parsers are checked against the formats' own test
 suites in all four languages. The C parsers are checked against `gcc` and run over the SQLite
@@ -47,8 +47,9 @@ base that has outgrown hand-written parsers.
 
 A design for a 64-bit, multiprocessor successor to the PDP-11 processor, in which security and
 safety rank first among the design principles. It comes with a manual, an assembler, a linker,
-an emulator, a compiler back end and a QEMU machine, all generated from one set of grammars.
-This is a specification and software; no hardware has been built.
+an emulator, a C compiler back end and a QEMU machine that boots a kernel image, with the tools
+built from one set of grammars so they cannot drift apart. An LLVM back end is under way. This
+is a specification and software; no hardware has been built.
 
 **Why it matters:** long-horizon architecture work carried through to documentation and working
 tools, with the reasons for each decision written down so that others can audit them.
@@ -109,8 +110,9 @@ framework, web server, language server and their libraries), plus Ada libraries:
 libsodium cryptography library, and a Mustache template engine that passes the official
 136-test suite. An IRC bouncer in Ada 2022, `soja`, is a drop-in replacement for soju.
 
-**How it is tested:** the Alpine packages are built and tested on x86_64, x86, aarch64,
-armv7, armhf, ppc64le and loongarch64; s390x and riscv64 are being brought up.
+**How it is tested:** continuous integration builds and tests the Alpine packages on x86_64,
+x86, aarch64, armv7, armhf, ppc64le and loongarch64; s390x and riscv64 are being brought up.
+A move to newer compiler and library versions is in progress.
 
 **Why it matters:** Ada is the language written for the US Department of Defense for software
 that must not fail. Making it usable on a modern distribution is packaging, cross-architecture
@@ -131,9 +133,11 @@ What the repositories show, project by project:
 - **imp72** (a 1973 compiler revived on LLVM): continuous integration on Linux (amd64 and
   arm64), FreeBSD, NetBSD, OpenBSD and macOS, and on Alpine across eight architectures
   including big-endian s390x; a Debian package that is built, installed and run in the test;
-  cross-compiling to Windows and to other Linux architectures.
+  one-command cross-compiling to Linux, the BSDs, macOS and Windows.
 - **ada-on-alpine:** every package built and tested per architecture in continuous
   integration, 32-bit and 64-bit, natively or under emulation.
+- **rushlight:** continuous integration on Linux (glibc and musl) and OpenBSD, memory and
+  undefined-behaviour checkers, and fuzz testing.
 - **9share:** packaged for the main init systems, with man pages and a configuration that
   starts with nothing shared.
 - **hbnf and pdp64:** verified against external test suites, real source trees and benchmark
@@ -157,15 +161,17 @@ run this."
 **Compilers and language tools**
 
 - [hbnf](https://moebiusv.github.io/hbnf/): the parser generator above.
-- [imp72](https://moebiusv.github.io/imp72/): a 1973 systems-language compiler (developed at the NSA), revived to produce native code through LLVM for Linux, the BSDs and macOS.
-- [pcc](https://moebiusv.github.io/pcc/): a size-optimizing fork of the Portable C Compiler; 3% to 22% less generated code across five processor targets, measured against GCC, Clang and the original Unix compilers.
+- [C4](https://moebiusv.github.io/c4/): the design of a systems programming language evolved from C, with a specification, a grammar and two books; the compiler is not yet written.
+- [imp72](https://moebiusv.github.io/imp72/): a 1973 systems-language compiler (developed at the NSA), revived to produce native code through LLVM for Linux, the BSDs, macOS and Windows.
+- [crunt](https://moebiusv.github.io/crunt/): the system files a compiler needs to build programs for Linux, the BSDs and Windows from another machine.
+- [pcc](https://moebiusv.github.io/pcc/): a fork of the Portable C Compiler that fixes bugs and produces smaller programs: 12% to 22% smaller than the unmodified compiler on amd64, i386, VAX and PDP-11, and smaller than the original Unix compilers on the VAX and PDP-11.
 - [v7unix-toolchain](https://moebiusv.github.io/v7unix-toolchain/) and [prebsd](https://moebiusv.github.io/prebsd/): the Seventh Edition Unix C toolchain ported to modern machines, and a tool that fetches and boots Research Unix V4 to V7 and 32V in an emulator for testing it.
 
 **Operating systems, filesystems and networking**
 
 - [filsys](https://moebiusv.github.io/filsys/) and [pdp64](https://moebiusv.github.io/pdp64/): above.
 - [9share](https://moebiusv.github.io/9share/) and [9Frank](https://moebiusv.github.io/9Frank/): file sharing over ssh, and the design of a network file protocol that is a superset of the 9P2000 dialects.
-- [rushlight](https://moebiusv.github.io/rushlight/): a lightweight encrypted tunnel in portable C, good enough for simple jobs that need some security, on old machines.
+- [rushlight](https://moebiusv.github.io/rushlight/): a lightweight encrypted tunnel in portable C, good enough for simple jobs that need some security, on old machines; also usable as a single header file inside another program.
 - [wsl-dns-forward](https://moebiusv.github.io/wsl-dns-forward/): makes `.local` printer and computer names resolve inside WSL2 on Windows.
 
 **Secure, high-reliability code (Ada)**
@@ -178,7 +184,7 @@ run this."
 
 **Everyday tools**
 
-- [winmore](https://moebiusv.github.io/winmore/) (a pager for Windows with annotation and editing), [snip](https://moebiusv.github.io/snip/) (a Windows screenshot tool: the PrtSc key goes straight to cropping), [csv](https://moebiusv.github.io/csv/) (CSV-aware head, tail, cut, grep and sort for shell pipelines), [bs3](https://moebiusv.github.io/bs3/) (a terminal browser for SQLite), [buildabook](https://moebiusv.github.io/buildabook/) (typeset books from Markdown), [seatuya](https://moebiusv.github.io/seatuya/) (a C library for local smart-device control), [ytran](https://moebiusv.github.io/ytran/) (YouTube transcripts into a searchable database).
+- [winmore](https://moebiusv.github.io/winmore/) (a window for reading, marking up and reviewing text, over ssh too), [snip](https://moebiusv.github.io/snip/) (a Windows screenshot tool: the PrtSc key goes straight to cropping), [csv](https://moebiusv.github.io/csv/) (CSV-aware head, tail, cut, grep and sort for shell pipelines), [bs3](https://moebiusv.github.io/bs3/) (a terminal browser for SQLite), [buildabook](https://moebiusv.github.io/buildabook/) (typeset books from Markdown), [seatuya](https://moebiusv.github.io/seatuya/) (a C library for local smart-device control), [sousctl](https://moebiusv.github.io/sousctl/) (controls sous vide cookers locally, built on seatuya), [wincan](https://moebiusv.github.io/wincan/) (live stock and crypto charts on Windows), [ytran](https://moebiusv.github.io/ytran/) (YouTube transcripts into a searchable database).
 
 ## Fit
 
