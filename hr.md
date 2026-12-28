@@ -164,7 +164,7 @@ run this."
 - [C4](https://moebiusv.github.io/c4/): the design of a systems programming language evolved from C, with a specification, a grammar and two books; the compiler is not yet written.
 - [imp72](https://moebiusv.github.io/imp72/): a 1973 systems-language compiler (developed at the NSA), revived to produce native code through LLVM for Linux, the BSDs, macOS and Windows.
 - [crunt](https://moebiusv.github.io/crunt/): the system files a compiler needs to build programs for Linux, the BSDs and Windows from another machine.
-- [pcc](https://moebiusv.github.io/pcc/): a fork of the Portable C Compiler that fixes bugs and produces smaller programs: 12% to 22% smaller than the unmodified compiler on amd64, i386, VAX and PDP-11, and smaller than the original Unix compilers on the VAX and PDP-11.
+- [pcc](https://moebiusv.github.io/pcc/): a fork of the Portable C Compiler that **beats the original Unix compilers**: on Seventh Edition Unix's own libraries and commands it produces smaller programs than Dennis Ritchie's PDP-11 compiler (3% to 4% smaller), and on the VAX smaller than Steve Johnson's (5% to 8% smaller). Against the unmodified compiler, its output is 17% to 22% smaller on today's PC processors.
 - [v7unix-toolchain](https://moebiusv.github.io/v7unix-toolchain/) and [prebsd](https://moebiusv.github.io/prebsd/): the Seventh Edition Unix C toolchain ported to modern machines, and a tool that fetches and boots Research Unix V4 to V7 and 32V in an emulator for testing it.
 
 **Operating systems, filesystems and networking**
