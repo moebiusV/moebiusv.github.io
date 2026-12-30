@@ -56,34 +56,41 @@ tools, with the reasons for each decision written down so that others can audit 
 
 [Project page](https://moebiusv.github.io/pdp64/)
 
-### filsys: mount and repair Unix disk images
+### filsys: mount, repair, and boot 57 years of Unix filesystems
 
-A driver and repair tools for Unix disk images, from the PDP-7 of 1969 through the Tenth
-Edition, System III and V, the BSDs and NeXT. Images mount read/write on a modern machine, and
-can be created, checked and repaired. Current release: 4.4.2.
+One C17 library, six tools, and two native kernel drivers covering Unix disk images from the
+1969 PDP-7 through Research Unix V1–V10, System III/V (including the AT&T 3B2 and UNIX PC),
+Coherent, early Xenix, 2.9/2.11/3/4.1/4.2/4.4BSD, FreeBSD, OpenBSD, NetBSD, DragonFly,
+Solaris, and NeXTSTEP. Current release: 4.5.0.
 
 - **18 filesystem editions**: pdp7, v1/v2/v3, v4/v5/v6/usgpg3, v7/sysvr1,
   vax32, coherent, xenix, bsd41, bsd29, bsd211, sysiii, sysvr2/sysvr3, sysvr4,
-  v8, v9, v10, ufs1, ufs2; each with mount, fsck, mkfs, findfs and extract;
-  16-, 18-, 32- and 64-bit; little-, big- and middle-endian.
+  v8, v9, v10, ufs1, ufs2; 16-, 18-, 32-, and 64-bit; little-, big-, and
+  middle-endian; each with `mount`, `findfs`, `fsck`, `mkfs`, and zero-mount/zero-root `extract`.
+- **Zero-flag forensic autodetection**: one shared engine identifies the disk label, edition,
+  byte order, alignment, block size, free-space format, and exact BSD/Solaris/NeXT kernel that
+  last wrote a UFS volume — and refuses unsafe writes when incompatible formats genuinely tie.
 - **13 disk label formats** read and written: unixpc, 3b2, smi, bsd211, next,
   vtoc, solaris, freebsd, dragonfly, openbsd, netbsd, bsd, mbr; with boot
   blocks and bad-block remapping.
-- **11 systems tested through FUSE**: Linux, Windows (WinFsp), macOS, FreeBSD,
+- **11 systems tested through FUSE**: Linux, Windows (WinFsp), macOS (macFUSE), FreeBSD,
   NetBSD, OpenBSD, illumos, HardenedBSD, MidnightBSD, GhostBSD, DragonFly
-  (read-only before 6.6); plus 4 host word-size and byte-order targets in CI (amd64,
-  s390x, m68k, armhf).
-- **2 native kernel drivers** in the tree, `src/linux/` and `src/openbsd/`:
-  read, write, remount and exec; both compile the same 29-file libc-free
+  (read-only before 6.6); plus 4 host word-size and byte-order targets in CI (`amd64`,
+  `s390x`, `m68k`, `armhf`).
+- **2 native kernel drivers** in the tree (`src/linux/` and `src/openbsd/`):
+  read, write, remount, and `exec`; both compile the same 29-file libc-free
   engine listed in `MANIFEST.kernel`, no stack frame over 512 bytes.
 
-**How it is tested:** on every change, on six Linux distributions (Alpine, Debian, Ubuntu,
-Fedora, openSUSE, Arch), seven BSD systems (FreeBSD, OpenBSD, NetBSD, HardenedBSD, DragonFly,
-MidnightBSD, GhostBSD), illumos, Windows and macOS, with a byte-order check under emulation on
-big-endian and 32-bit machines (s390x, m68k, armhf).
+**How it is tested:** on every change across six Linux distributions (Alpine, Debian, Ubuntu,
+Fedora, openSUSE, Arch), seven BSD systems, illumos, Windows, and macOS, plus emulated
+big-endian and 32-bit hosts (`s390x`, `m68k`, `armhf`). Write ordering follows soft-updates
+rules, verified with exhaustive crash-prefix recovery, I/O fault injection, property-based
+model checking, libFuzzer + ASan/UBSan, and real kernels from Research Unix V4–V9 to
+FreeBSD 15, OpenBSD 8, NetBSD 11, DragonFly 6.4, and NeXTSTEP 3.3.
 
-**Why it matters:** old file formats reverse-engineered, implemented correctly, and released
-so that they build and run on other people's systems.
+**Why it matters:** one clean, auditable, libc-free engine spans 16- to 64-bit storage formats,
+cross-platform userspace FUSE, standalone recovery/extraction tools, and two kernel VFS
+implementations — fixing 18 documented bugs of the original Unix and BSD kernels along the way.
 
 [Project page](https://moebiusv.github.io/filsys/)
 
@@ -128,8 +135,7 @@ and maintenance work, which is where high-reliability projects usually stall.
 
 What the repositories show, project by project:
 
-- **filsys:** continuous integration on Linux, seven BSD systems, illumos, Windows and macOS;
-  tagged releases; 32-bit and 64-bit, little-endian and big-endian checks.
+- **filsys:** continuous integration on six Linux distributions, seven BSD systems, illumos, Windows and macOS; two native kernel drivers (`src/linux/`, `src/openbsd/`) sharing one libc-free engine (`<=512B` frames); tagged releases; 32- and 64-bit, little- and big-endian checks.
 - **imp72** (a 1973 compiler revived on LLVM): continuous integration on Linux (amd64 and
   arm64), FreeBSD, NetBSD, OpenBSD and macOS, and on Alpine across eight architectures
   including big-endian s390x; a Debian package that is built, installed and run in the test;
